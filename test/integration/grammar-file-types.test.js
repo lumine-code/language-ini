@@ -1,3 +1,5 @@
+const { describe, beforeEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 // Pins the file types this package claims.
 //
 // `.npmrc` is npm's own config, read with the `ini` package, but
@@ -22,8 +24,8 @@ describe("INI grammar file types", () => {
 
   it("claims npmrc along with the ini types", () => {
     const grammar = lumine.grammars.grammarForScopeName("source.ini");
-    expect(grammar).toBeTruthy();
-    expect(grammar.fileTypes.slice().sort()).toEqual(CLAIMED.slice().sort());
+    assert.ok(grammar);
+    assert.deepEqual(grammar.fileTypes.slice().sort(), CLAIMED.slice().sort());
   });
 
   it("scopes a semicolon comment as a comment, not a separator", async () => {
@@ -32,9 +34,9 @@ describe("INI grammar file types", () => {
     lumine.grammars.assignLanguageMode(editor.getBuffer(), "source.ini");
     await editor.languageMode.ready;
 
-    expect(editor.scopeDescriptorForBufferPosition([0, 2]).scopes).toContain("comment.line.ini");
-    expect(editor.scopeDescriptorForBufferPosition([1, 0]).scopes).toContain(
-      "variable.other.key.ini",
+    assert.ok(editor.scopeDescriptorForBufferPosition([0, 2]).scopes.includes("comment.line.ini"));
+    assert.ok(
+      editor.scopeDescriptorForBufferPosition([1, 0]).scopes.includes("variable.other.key.ini"),
     );
   });
 });
